@@ -21,7 +21,7 @@
 
         <activity
             android:name=".ResetPillActivity"
-            android:exported="false"
+            android:exported="true"
             android:theme="@style/Theme.PillTracker">
         </activity>
 

@@ -30,15 +30,16 @@ class PillTileService : TileService() {
 
     private fun buildTile(): TileBuilders.Tile {
         val now = System.currentTimeMillis()
-        val lastPill = LastPillStore.read(this) ?: now
-        if (lastPill == now) {
-            LastPillStore.write(this, now)
-        }
+        val lastPill = LastPillStore.read(this)
 
-        val elapsed = (now - lastPill).coerceAtLeast(0)
-        val minutes = elapsed / 60000
-        val seconds = (elapsed / 1000) % 60
-        val formatted = String.format("%02d:%02d", minutes, seconds)
+        val formatted = if (lastPill == null) {
+            "00:00"
+        } else {
+            val elapsed = (now - lastPill).coerceAtLeast(0)
+            val hours = elapsed / 3_600_000
+            val minutes = (elapsed / 60_000) % 60
+            String.format("%02d:%02d", hours, minutes)
+        }
 
         val dayOfWeek = Instant.ofEpochMilli(now)
             .atZone(ZoneId.systemDefault())
@@ -100,7 +101,7 @@ class PillTileService : TileService() {
         return TileBuilders.Tile.Builder()
             .setResourcesVersion("1")
             .setTimeline(timeline)
-            .setFreshnessIntervalMillis(1000)
+            .setFreshnessIntervalMillis(60_000)
             .build()
     }
 
