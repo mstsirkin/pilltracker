@@ -98,7 +98,7 @@ class PillTileService : TileService() {
         return TileBuilders.Tile.Builder()
             .setResourcesVersion("1")
             .setTimeline(timeline)
-            .setFreshnessIntervalMillis(60_000)
+            .setFreshnessIntervalMillis(1_000)
             .build()
     }
 
