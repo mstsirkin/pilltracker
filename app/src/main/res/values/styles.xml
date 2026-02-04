@@ -1,0 +1,4 @@
+<resources>
+    <style name="Theme.PillTracker" parent="android:Theme.DeviceDefault">
+    </style>
+</resources>
