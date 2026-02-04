@@ -32,14 +32,11 @@ class PillTileService : TileService() {
         val now = System.currentTimeMillis()
         val lastPill = LastPillStore.read(this)
 
-        val formatted = if (lastPill == null) {
-            "00:00"
-        } else {
-            val elapsed = (now - lastPill).coerceAtLeast(0)
-            val hours = elapsed / 3_600_000
-            val minutes = (elapsed / 60_000) % 60
-            String.format("%02d:%02d", hours, minutes)
-        }
+        val elapsed = if (lastPill == null) 0L else (now - lastPill).coerceAtLeast(0)
+        val hours = elapsed / 3_600_000
+        val minutes = (elapsed / 60_000) % 60
+        val formatted = String.format("%02d:%02d", hours, minutes)
+        val timeColor = if (hours < 12) 0xFF9E9E9E.toInt() else 0xFFFFFFFF.toInt()
 
         val dayOfWeek = Instant.ofEpochMilli(now)
             .atZone(ZoneId.systemDefault())
@@ -74,7 +71,7 @@ class PillTileService : TileService() {
             .setText(formatted)
             .setFontStyle(
                 LayoutElementBuilders.FontStyle.Builder()
-                    .setColor(ColorBuilders.argb(0xFFFFFFFF.toInt()))
+                    .setColor(ColorBuilders.argb(timeColor))
                     .setSize(DimensionBuilders.sp(36f))
                     .build()
             )
