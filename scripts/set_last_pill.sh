@@ -16,8 +16,12 @@ if [[ -z "${input}" ]]; then
   exit 1
 fi
 
-millis=$(date -d "$input" +%s%3N)
+epoch_sec=$(date -d "$input" +%s)
+host_now=$(date +%s)
+device_now=$(adb shell date +%s | tr -d '\r')
+offset=$((device_now - host_now))
+device_epoch=$((epoch_sec + offset))
 
-echo "Setting $FILE_NAME to $millis ($input)"
+echo "Setting $FILE_NAME using device clock for \"$input\""
 
-adb shell "echo $millis | run-as $APP_ID tee files/$FILE_NAME >/dev/null"
+adb shell "echo $((device_epoch * 1000)) | run-as $APP_ID tee files/$FILE_NAME >/dev/null"
